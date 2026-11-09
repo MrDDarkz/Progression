@@ -2,7 +2,7 @@
 service: progression
 
 # Name of the container image (use your-user/app-name on external registries).
-image: progression
+image: ddarkz/progression
 
 # Deploy to these servers.
 servers:
