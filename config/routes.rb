@@ -1,7 +1,11 @@
 Rails.application.routes.draw do
   resource :session
   # resources :passwords, param: :token
-  resources :bars
+  resources :bars do
+    resources :submissions, only: [ :index, :new, :create, :update ] do
+      get "images/:image_id", to: "images#show", as: :image
+    end
+  end
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
   root "bars#index"
   # Reveal health status on /up that returns 200 if the app boots with no exceptions, otherwise 500.

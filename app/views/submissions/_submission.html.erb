@@ -1,0 +1,13 @@
+<div id="<%= dom_id submission %>">
+  <div>
+    <strong><%= submission.value %></strong>
+    <%= submission.id %>
+    <%= submission.is_invalid %>
+    <%= submission.id %>
+    <%= submission.images.count %>
+
+    <% submission.images.each do |image| %>
+      <%= image_tag bar_submission_image_path(bar, submission, image.id) %>
+    <% end %>
+  </div>
+</div>

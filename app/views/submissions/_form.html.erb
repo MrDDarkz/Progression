@@ -1,0 +1,25 @@
+<%= form_with(model: [bar, submission]) do |form| %>
+  <% if submission.errors.any? %>
+    <div style="color: red">
+      <h2><%= pluralize(submission.errors.count, "error") %> prohibited this submission from being saved:</h2>
+
+      <ul>
+        <% submission.errors.each do |error| %>
+          <li><%= error.full_message %></li>
+          <% end %>
+      </ul>
+    </div>
+    <% end %>
+  <div class="bg-white dark:bg-slate-900 rounded-lg px-6 py-8 ring shadow-xl ring-gray-900/5">
+    <div>
+      <strong><%= form.label :value, class: "flex pe-4" %></strong>
+      <%= form.number_field :value, step: "0.01", class: "bg-gray-100 dark:bg-slate-800 rounded-lg ring ring-gray-900/5 p-2 mb-4 w-full" %>
+      <strong><%= form.label :images, class: "flex pe-4" %></strong>
+      <%= form.file_field :images, multiple: true, class: "bg-gray-100 dark:bg-slate-800 rounded-lg ring ring-gray-900/5 p-2 mb-4 w-full" %>
+    </div>
+    <br>
+    <div>
+      <%= form.submit class: "bg-amber-500 rounded-lg p-2 shadow-xl" %>
+    </div>
+  </div>
+  <% end %>
