@@ -2,6 +2,8 @@ class Submission < ApplicationRecord
   belongs_to :bar
   has_many_attached :images
 
+  before_create :auto_verify
+
   validates :value, numericality: {
     greater_than: 0,
     message: ": Invalid"
@@ -28,6 +30,12 @@ class Submission < ApplicationRecord
       if image.byte_size > 100.megabytes
         errors.add(:images, ": Too large (max: 100 MB)")
       end
+    end
+  end
+
+  def auto_verify
+    if self.value <= 10
+      self.verified = true
     end
   end
 end

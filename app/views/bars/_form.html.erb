@@ -13,11 +13,11 @@
   <div class="bg-white dark:bg-zinc-900 rounded-lg px-6 py-8 ring shadow-xl ring-gray-900/5">
     <div>
       <strong><%= form.label :name, class: "flex pe-4" %></strong>
-      <%= form.text_field :name, class: "bg-gray-100 dark:bg-zinc-800 rounded-lg ring ring-gray-900/5 p-2 mb-4 w-full" %>
+      <%= form.text_field :name, placeholder: "Example Bar", class: "bg-gray-100 dark:bg-zinc-800 rounded-lg ring ring-gray-900/5 p-2 mb-4 w-full" %>
       <strong><%= form.label :bonus_progress, class: "flex pe-4" %></strong>
-      <%= form.number_field :bonus_progress, step: 0.01, class: "bg-gray-100 dark:bg-zinc-800 rounded-lg ring ring-gray-900/5 p-2 mb-4 w-full" %>
+      <%= form.number_field :bonus_progress, placeholder: 0, value: nil, step: 0.01, class: "bg-gray-100 dark:bg-zinc-800 rounded-lg ring ring-gray-900/5 p-2 mb-4 w-full" %>
       <strong><%= form.label :goal, class: "flex pe-4" %></strong>
-      <%= form.number_field :goal, class: "bg-gray-100 dark:bg-zinc-800 rounded-lg ring ring-gray-900/5 p-2 w-full" %>
+      <%= form.number_field :goal, placeholder: 100, class: "bg-gray-100 dark:bg-zinc-800 rounded-lg ring ring-gray-900/5 p-2 w-full" %>
     </div>
     <br>
     <div>
