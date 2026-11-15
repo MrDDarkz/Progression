@@ -26,8 +26,8 @@ class BarsController < ApplicationController
 
     respond_to do |format|
       if @bar.save
-        format.html { redirect_to @bar, notice: "Bar was successfully created." }
-        format.json { render :show, status: :created, location: @bar }
+        format.html { redirect_to root_path, notice: "Bar was successfully created." }
+        format.json { render :show, status: :created, location: root_path }
       else
         format.html { render :new, status: :unprocessable_content }
         format.json { render json: @bar.errors, status: :unprocessable_content }
@@ -39,8 +39,8 @@ class BarsController < ApplicationController
   def update
     respond_to do |format|
       if @bar.update(bar_params)
-        format.html { redirect_to @bar, notice: "Bar was successfully updated.", status: :see_other }
-        format.json { render :show, status: :ok, location: @bar }
+        format.html { redirect_to root_path, notice: "Bar was successfully updated.", status: :see_other }
+        format.json { render :show, status: :ok, location: root_path }
       else
         format.html { render :edit, status: :unprocessable_content }
         format.json { render json: @bar.errors, status: :unprocessable_content }
@@ -66,6 +66,6 @@ class BarsController < ApplicationController
 
     # Only allow a list of trusted parameters through.
     def bar_params
-      params.expect(bar: [ :name, :progress, :goal ])
+      params.expect(bar: [ :name, :bonus_progress, :goal ])
     end
 end

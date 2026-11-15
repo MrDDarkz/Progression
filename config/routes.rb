@@ -4,6 +4,9 @@ Rails.application.routes.draw do
   resources :bars do
     resources :submissions, only: [ :index, :new, :create, :update ] do
       get "images/:image_id", to: "images#show", as: :image
+      member do
+        patch "toggle_verify"
+      end
     end
   end
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html

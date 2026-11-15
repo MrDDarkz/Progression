@@ -1,11 +1,11 @@
 # Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
 
 one:
-  name: MyString
-  progress: 1
-  goal: 1
+  name: green run
+  bonus_progress: 0
+  goal: 70
 
 two:
-  name: MyString
-  progress: 1
-  goal: 1
+  name: red run
+  bonus_progress: 0
+  goal: 70

@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_11_09_181001) do
+ActiveRecord::Schema[8.1].define(version: 2026_11_15_113958) do
   create_table "active_storage_attachments", force: :cascade do |t|
     t.string "name", null: false
     t.string "record_type", null: false
@@ -41,10 +41,12 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_09_181001) do
 
   create_table "bars", force: :cascade do |t|
     t.string "name"
-    t.decimal "progress", precision: 8, scale: 2
+    t.decimal "bonus_progress", precision: 8, scale: 2
     t.decimal "goal", precision: 8, scale: 2
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.string "theme", default: "none"
+    t.string "unit"
   end
 
   create_table "sessions", force: :cascade do |t|
@@ -61,7 +63,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_09_181001) do
     t.decimal "value", precision: 8, scale: 2
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
-    t.boolean "is_invalid", default: false, null: false
+    t.boolean "verified", default: false, null: false
+    t.integer "student_id"
     t.index ["bar_id"], name: "index_submissions_on_bar_id"
   end
 

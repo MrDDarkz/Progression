@@ -19,12 +19,12 @@ class SubmissionsController < ApplicationController
 
   def create
     @bar = Bar.find(params[:bar_id])
-    @submission = @bar.submissions.build(submission_params.except(:is_invalid))
+    @submission = @bar.submissions.build(submission_params.except(:verified))
 
     respond_to do |format|
       if @submission.save
-        format.html { redirect_to bar_path(@bar), notice: "Submitted!" }
-        format.json { render :show, status: :created, location: bar_submissions_path(@bar) }
+        format.html { redirect_to root_path, notice: "Submitted!" }
+        format.json { render :show, status: :created, location: root_path }
       else
         format.html { render :new, status: :unprocessable_content }
         format.json { render json: @submission.errors, status: :unprocessable_content }
@@ -38,8 +38,8 @@ class SubmissionsController < ApplicationController
 
     respond_to do |format|
       if @submission.update(submission_params)
-        format.html { redirect_to bar_submissions_path(@bar), notice: "Submission was successfully updated.", status: :see_other }
-        format.json { render :show, status: :ok, location: bar_submissions_path(@bar) }
+        format.html { redirect_to root_path, notice: "Submission was successfully updated.", status: :see_other }
+        format.json { render :show, status: :ok, location: root_path }
       else
         format.html { render :edit, status: :unprocessable_content }
         format.json { render json: @submission.errors, status: :unprocessable_content }
@@ -47,9 +47,17 @@ class SubmissionsController < ApplicationController
     end
   end
 
+  def toggle_verify
+    @bar = Bar.find(params[:bar_id])
+    @submission = @bar.submissions.find(params[:id])
+
+    @submission.update!(verified: !@submission.verified)
+    redirect_to bar_submissions_path(@bar), status: :see_other
+  end
+
   private
 
   def submission_params
-    params.expect(submission: [ :value, :is_invalid, images: [] ])
+    params.expect(submission: [ :value, :student_id, :verified, images: [] ])
   end
 end
