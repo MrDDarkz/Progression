@@ -10,16 +10,20 @@
       </ul>
     </div>
     <% end %>
-  <div class="bg-white dark:bg-zinc-900 rounded-lg px-6 py-8 ring shadow-xl ring-gray-900/5">
+  <div class="bg-white dark:bg-zinc-900 rounded-lg px-6 py-8 ring ring-gray-900/5">
     <% field_style = "bg-gray-100 dark:bg-zinc-800 rounded-lg ring ring-gray-900/5 p-2 mb-4 w-full" %>
-    <div>
+    <div data-controller="submission-image-preview">
       <strong><%= form.label :value, "Distance (km)", class: "flex pe-4" %></strong>
       <%= form.number_field :value, step: "0.01", class: field_style %>
       <strong><%= form.label :student_id, "Student ID (e.g., 44167)", class: "flex pe-4" %></strong>
       <%= form.number_field :student_id, class: field_style %>
       <strong><%= form.label :images, "Images (selfie, map, and distance)", class: "flex pe-4" %></strong>
-      <%= form.file_field :images, multiple: true, class: "hidden", id: "image-picker" %>
+      <%= form.file_field :images, multiple: true, class: "hidden", id: "image-picker", data:
+      { submission_image_preview_target: "input",
+        action: "change->submission-image-preview#preview"
+      } %>
       <label for="image-picker" class="<%= class_names(field_style, 'block font-semibold text-center') %>">Upload Images</label>
+      <div data-submission-image-preview-target="container" class="flex overflow-auto bg-gray-100 dark:bg-zinc-800 rounded-lg mb-4 w-full"></div>
     </div>
     <div>
       <%= form.submit "Submit", class: "bg-green-500 rounded-lg p-2 shadow-xl" %>

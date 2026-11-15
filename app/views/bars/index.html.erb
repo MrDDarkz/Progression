@@ -10,7 +10,7 @@
 
 <div id="bars" style="width:100%">
   <% @bars.each do |bar| %>
-    <div class="bg-white dark:bg-zinc-900 rounded-lg px-6 py-8 ring light:shadow-xl ring-gray-900/5 dark:ring-gray-100/5 m-4">
+    <div class="bg-white dark:bg-zinc-900 rounded-lg px-6 py-8 ring shadow-xl ring-gray-900/5 dark:ring-gray-100/5 m-4">
       <%= render bar %>
       <br>
       <%= link_to "Submit a Run", new_bar_submission_path(bar), class: 'bg-green-500 dark:bg-green-600 rounded-lg p-2 shadow-xl' %>
