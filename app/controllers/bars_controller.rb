@@ -66,6 +66,6 @@ class BarsController < ApplicationController
 
     # Only allow a list of trusted parameters through.
     def bar_params
-      params.expect(bar: [ :name, :bonus_progress, :goal ])
+      params.expect(bar: [ :name, :bonus_progress, :goal, :unit, :theme ])
     end
 end

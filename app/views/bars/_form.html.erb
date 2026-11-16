@@ -11,17 +11,27 @@
     </div>
     <% end %>
   <div class="bg-white dark:bg-zinc-900 rounded-lg px-6 py-8 ring shadow-xl ring-gray-900/5">
+    <% animations = "inline-block transition duration-300 ease-in-out" %>
+    <% animations_buttons = "hover:scale-105 active:scale-90" %>
+    <% field_style = "bg-gray-100 dark:bg-zinc-800 rounded-lg border-2 border-zinc-700 p-2 mb-4 w-full appearance-none focus:border-blue-500 dark:focus:border-blue-800 focus:outline-none" %>
     <div>
       <strong><%= form.label :name, class: "flex pe-4" %></strong>
-      <%= form.text_field :name, placeholder: "Example Bar", class: "bg-gray-100 dark:bg-zinc-800 rounded-lg ring ring-gray-900/5 p-2 mb-4 w-full" %>
-      <strong><%= form.label :bonus_progress, class: "flex pe-4" %></strong>
-      <%= form.number_field :bonus_progress, placeholder: 0, value: nil, step: 0.01, class: "bg-gray-100 dark:bg-zinc-800 rounded-lg ring ring-gray-900/5 p-2 mb-4 w-full" %>
+      <%= form.text_field :name, placeholder: "Example Bar", class: class_names( field_style, animations ) %>
       <strong><%= form.label :goal, class: "flex pe-4" %></strong>
-      <%= form.number_field :goal, placeholder: 100, class: "bg-gray-100 dark:bg-zinc-800 rounded-lg ring ring-gray-900/5 p-2 w-full" %>
+      <%= form.number_field :goal, placeholder: 100, class: class_names( field_style, animations ) %>
+      <strong><%= form.label :bonus_progress, class: "flex pe-4" %></strong>
+      <%= form.number_field :bonus_progress, placeholder: 0, step: 0.01, class: class_names( field_style, animations ) %>
+      <strong><%= form.label :unit, class: "flex pe-4" %></strong>
+      <%= form.text_field :unit, placeholder: "km", class: class_names( field_style, animations ) %>
+      <strong><%= form.label :theme, class: "flex pe-4" %></strong>
+      <%= form.select :theme, Bar.themes.keys.map { |theme| [theme.humanize, theme] }, {}, class: class_names(field_style, animations) %>
     </div>
-    <br>
     <div>
-      <%= form.submit class: "bg-amber-500 rounded-lg p-2 shadow-xl" %>
+      <%= form.submit class: class_names(
+        "bg-green-500 dark:bg-green-600 rounded-lg p-2",
+        animations,
+        animations_buttons
+      ) %>
     </div>
   </div>
   <% end %>
