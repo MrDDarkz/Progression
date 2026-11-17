@@ -14,7 +14,7 @@
     <% submission.images.each do |image| %>
       <button type="button" data-action="click->lightbox#open" data-lightbox-url="<%= bar_submission_image_path(bar, submission, image.id) %>"
         class="w-full h-full cursor-pointer">
-        <%= image_tag image, class: "object-cover w-full h-full" %>
+        <%= image_tag bar_submission_image_path(bar, submission, image.id, sizee: "thumbnail"), class: "object-cover w-full h-full" %>
       </button>
       <%#= image_tag bar_submission_image_path(bar, submission, image.id) %>
     <% end %>
