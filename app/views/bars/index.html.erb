@@ -19,18 +19,18 @@
       <%= render bar %>
       <%= link_to "Submit a Run", new_bar_submission_path(bar), class: class_names(
         animations,
-        "bg-green-500 dark:bg-green-600 rounded-lg p-2"
+        "bg-green-500 dark:bg-green-600 active:bg-green-600 dark:active:bg-green-500 rounded-lg p-2"
       ) %>
 
       <% if authenticated? %>
         <%= link_to "Edit", edit_bar_path(bar), class: class_names(
           animations,
-          "hover:bg-amber-600 dark:hover:bg-amber-500",
+          "active:bg-amber-600 dark:active:bg-amber-500",
           "bg-amber-500 dark:bg-amber-600 rounded-lg p-2"
         ) %>
         <%= link_to "View Submissions", bar_submissions_path(bar), class: class_names(
           animations,
-          "hover:bg-blue-600 dark:hover:bg-blue-500",
+          "active:bg-blue-600 dark:active:bg-blue-500",
           "bg-blue-500 dark:bg-blue-600 rounded-lg p-2"
         ) %>
       <% end %>

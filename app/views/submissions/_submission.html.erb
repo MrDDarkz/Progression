@@ -1,20 +1,22 @@
 <div id="<%= dom_id submission %>" class="relative">
-  <%= button_to "V", toggle_verify_bar_submission_path(bar, submission), method: :patch,
-  class: class_names(
-    "rounded-lg size-8 font-black absolute top-0 right-0",
-    "bg-zinc-600 dark:bg-zinc-700": !submission.verified?,
-    "bg-green-500 dark:bg-green-700": submission.verified?
-    ) %>
+  <%= turbo_frame_tag dom_id(submission, :verfication) do %>
+    <%= render "verification_button", bar: bar, submission: submission %>
+  <% end %>
   <h2 class="text-2xl font-bold"><%= submission.value %></h2>
-  <p class="text-gray-500">
-    S-<%= submission.id %>
-    <%= submission.verified %>
+  <p class="text-gray-500 mb-4">
+    Serial: S-<%= submission.id %>
+    <br>
+    Student ID: <%= submission.student_id %>
     <br>
     <%= submission.created_at %>
   </p>
-  <div class="flex overflow-auto">
+  <div class="flex overflow-auto h-64 rounded-lg transition duration-300 hover:scale-105 active:scale-95" data-controller="lightbox">
     <% submission.images.each do |image| %>
-      <%= image_tag bar_submission_image_path(bar, submission, image.id), class: "rounded-lg" %>
+      <button type="button" data-action="click->lightbox#open" data-lightbox-url="<%= bar_submission_image_path(bar, submission, image.id) %>"
+        class="w-full h-full cursor-pointer">
+        <%= image_tag image, class: "object-cover w-full h-full" %>
+      </button>
+      <%#= image_tag bar_submission_image_path(bar, submission, image.id) %>
     <% end %>
   </div>
 </div>

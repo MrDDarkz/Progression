@@ -1,0 +1,6 @@
+<%= button_to "V", toggle_verify_bar_submission_path(bar, submission), method: :patch,
+class: class_names(
+  "rounded-lg size-8 font-black absolute top-0 right-0 cursor-pointer hover:scale-105 active:scale-95 transition duration-300",
+  "bg-zinc-600 dark:bg-zinc-700 active:bg-zinc-700 dark:active:bg-zinc-600": !submission.verified?,
+  "bg-green-500 dark:bg-green-700 active:bg-green-600 dark:active:bg-green-600": submission.verified?
+  ) %>

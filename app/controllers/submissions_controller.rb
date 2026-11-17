@@ -50,9 +50,13 @@ class SubmissionsController < ApplicationController
   def toggle_verify
     @bar = Bar.find(params[:bar_id])
     @submission = @bar.submissions.find(params[:id])
-
     @submission.update!(verified: !@submission.verified)
-    redirect_to bar_submissions_path(@bar), status: :see_other
+
+    respond_to do |format|
+      format.turbo_stream
+      format.html {redirect_to }
+      redirect_to bar_submissions_path(@bar), status: :see_other
+    end
   end
 
   private

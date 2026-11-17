@@ -13,7 +13,7 @@
   <div class="bg-white dark:bg-zinc-900 rounded-lg px-6 py-8 ring ring-gray-900/5">
     <% animations = "inline-block transition duration-300 ease-in-out" %>
     <% animations_buttons = "hover:scale-105 active:scale-90" %>
-    <% field_style = "bg-gray-100 dark:bg-zinc-800 rounded-lg border-2 border-gray-200 dark:border-zinc-700 p-2 mb-4 w-full appearance-none focus:border-blue-500 dark:focus:border-blue-800 focus:outline-none" %>
+    <% field_style = "bg-gray-100 dark:bg-zinc-800 rounded-lg border-2 border-gray-200 dark:border-zinc-700 p-2 mb-4 w-full appearance-none focus:border-blue-500 dark:focus:border-blue-800 focus:outline-none transition duration-150" %>
     <% field_button_style = "bg-gray-100 dark:bg-zinc-800 rounded-lg p-2 mb-4 w-full appearance-none focus:border-red-500" %>
     <div data-controller="submission-image-preview">
       <strong><%= form.label :value, "Distance (km)", class: "flex pe-4" %></strong>
@@ -33,7 +33,7 @@
     </div>
     <div>
       <%= form.submit "Submit", class: class_names(
-      "bg-green-500 dark:bg-green-600 rounded-lg p-2",
+      "bg-green-500 dark:bg-green-600 active:bg-green-600 dark:active:bg-green-500 rounded-lg p-2",
       animations,
       animations_buttons
       ) %>
